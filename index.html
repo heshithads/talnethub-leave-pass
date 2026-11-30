@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Ensure mobile responsive layout -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TalentHub - Leave Pass</title>
+  
+  <!-- Google Fonts for clean modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for realistic icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mobile Screen Container -->
+  <div class="mobile-container">
+
+    <!-- Top App Navigation Bar (Shown on Request List & Pass) -->
+    <header class="app-topbar" id="appTopbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="menuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn notification-btn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <div class="user-profile-badge" id="topbarProfileBadge" title="Click to view details">
+          <!-- Profile avatar picture placeholder -->
+          <div class="avatar-circle">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name" id="topbarUserName">Denagamage H...</span>
+            <span class="user-role" id="topbarUserRole">Intern - 3914</span>
+          </div>
+          <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: REQUESTS LIST VIEW ================= -->
+    <main class="view-section" id="requestsView">
+      
+      <!-- Action Tabs: New Request & My Requests -->
+      <div class="tab-controls">
+        <button class="tab-btn secondary-tab" id="openModalBtn">
+          <i class="fa-solid fa-plus"></i> New Request
+        </button>
+        <button class="tab-btn primary-tab active">
+          <i class="fa-solid fa-list-check"></i> My Requests
+        </button>
+      </div>
+
+      <!-- Date Title of Requests -->
+      <h2 class="section-title" id="requestsDateTitle">Requests for Tuesday, October 27, 2026</h2>
+
+      <!-- Main Request Card -->
+      <div class="request-card">
+        
+        <!-- Accordion Header -->
+        <div class="request-card-header" id="accordionToggle">
+          <div class="status-icon-box success-circle">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div class="request-summary">
+            <h3 class="slot-time" id="cardTimeSlot">02:20</h3>
+            <p class="purpose-title" id="cardPurpose">Official Purpose</p>
+          </div>
+          <button class="accordion-arrow-btn" aria-label="Toggle details">
+            <i class="fa-solid fa-chevron-up" id="accordionIcon"></i>
+          </button>
+        </div>
+
+        <!-- Accordion Body -->
+        <div class="request-card-body" id="accordionBody">
+          
+          <!-- LIVE Green Pill Badge with 3 animated dots -->
+          <div class="live-pill-badge">
+            <i class="fa-solid fa-check"></i>
+            <span>LIVE</span>
+            <div class="pulsing-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <!-- Reason Field Box -->
+          <div class="info-field-box">
+            <div class="field-label">
+              <i class="fa-regular fa-circle-question"></i> REASON
+            </div>
+            <p class="field-value" id="cardReason">
+              For agent reserch work. and university supervisor meeting in final project
+            </p>
+          </div>
+
+          <!-- National ID Row -->
+          <div class="info-field-box inline-field">
+            <span class="field-label-text">NATIONAL ID</span>
+            <span class="field-badge-value" id="cardNic">200018501034</span>
+          </div>
+
+          <!-- Submitted Date Row -->
+          <div class="info-field-box inline-field">
+            <span class="field-label-text">SUBMITTED AT</span>
+            <span class="field-badge-value-plain" id="cardSubmittedAt">Oct 27, 2026</span>
+          </div>
+
+          <!-- Admin Response Box -->
+          <div class="admin-response-box">
+            <div class="admin-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="admin-text">
+              <span class="admin-label">ADMIN RESPONSE</span>
+              <p class="admin-message" id="cardAdminResponse">Bulk approved by Admin</p>
+            </div>
+          </div>
+
+          <!-- Button to open the Pass Screen -->
+          <button class="btn-view-pass" id="btnViewPass">
+            <i class="fa-solid fa-circle-check"></i> View Leave Pass
+          </button>
+
+        </div>
+      </div>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <p>© 2026 TalentHub. All rights reserved.</p>
+        <p class="app-version">Version 2.0</p>
+      </footer>
+    </main>
+
+    <!-- ================= VIEW 2: LEAVE PASS VIEW ================= -->
+    <main class="view-section hidden" id="passView">
+      
+      <!-- Back to requests button -->
+      <div class="pass-navigation">
+        <button class="btn-back" id="btnBackToRequests">
+          <i class="fa-solid fa-arrow-left"></i> Back to Requests
+        </button>
+      </div>
+
+      <!-- Green Valid Pass Banner -->
+      <div class="valid-pass-banner">
+        <div class="pass-check-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="valid-pass-text">
+          <h1>VALID PASS</h1>
+          <p>ACTIVE PERMISSION</p>
+        </div>
+      </div>
+
+      <!-- Live Clock Card with Pulsing Indicator -->
+      <div class="live-clock-card">
+        <div class="live-status-header">
+          <div class="clock-icon-bg">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+          <span class="live-status-label">LIVE STATUS</span>
+          <div class="pulsing-dots green-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="live-clock-display">
+          <h2 id="liveDigitalTime">01:50:20 PM</h2>
+          <span class="live-date" id="liveDigitalDate">TUE, OCT 27</span>
+        </div>
+      </div>
+
+      <!-- Ticket Card with Diagonal Blue Stripe Header -->
+      <div class="ticket-card">
+        
+        <!-- Blue Striped Header -->
+        <div class="ticket-header">
+          <div class="ticket-title-area">
+            <span class="company-name">SRI LANKA TELECOM PLC</span>
+            <h2 class="pass-name">Short Leave Pass</h2>
+          </div>
+          <div class="expires-pill">
+            <span class="expires-lbl">EXPIRES</span>
+            <span class="expires-time" id="passExpiresTime">4:30 PM</span>
+          </div>
+          <!-- Cutout semicircle decorative edges -->
+          <div class="cutout-circle cutout-left"></div>
+          <div class="cutout-circle cutout-right"></div>
+        </div>
+
+        <!-- Ticket Body Details -->
+        <div class="ticket-body">
+          
+          <!-- INTERN IDENTITY Section -->
+          <div class="ticket-section-header">INTERN IDENTITY</div>
+          
+          <div class="identity-card">
+            <div class="identity-row">
+              <div class="id-icon-circle"><i class="fa-regular fa-user"></i></div>
+              <span class="id-label">Name</span>
+              <strong class="id-val" id="passInternName">Denagamage Heshitha Sandeepa</strong>
+            </div>
+
+            <div class="identity-row">
+              <div class="id-icon-circle"><i class="fa-solid fa-hashtag"></i></div>
+              <span class="id-label">Trainee ID</span>
+              <span class="id-tag-badge" id="passTraineeId">3914</span>
+            </div>
+
+            <div class="identity-row">
+              <div class="id-icon-circle"><i class="fa-regular fa-file-lines"></i></div>
+              <span class="id-label">NIC</span>
+              <span class="id-tag-badge" id="passNic">200018501034</span>
+            </div>
+          </div>
+
+          <!-- LEAVE DETAILS Section -->
+          <div class="ticket-section-header">LEAVE DETAILS</div>
+
+          <div class="details-grid-row">
+            <!-- Date Card -->
+            <div class="detail-box">
+              <div class="detail-icon-circle"><i class="fa-regular fa-calendar-check"></i></div>
+              <span class="detail-label">DATE</span>
+              <strong class="detail-val" id="passDateText">Tuesday, October 27, 2026</strong>
+            </div>
+
+            <!-- Time Slot Card -->
+            <div class="detail-box">
+              <div class="detail-icon-circle"><i class="fa-regular fa-clock"></i></div>
+              <span class="detail-label">TIME SLOT</span>
+              <strong class="detail-val slot-val" id="passTimeSlot">02:20</strong>
+            </div>
+          </div>
+
+          <!-- Purpose & Reason Box -->
+          <div class="purpose-box">
+            <div class="purpose-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="purpose-content">
+              <span class="purpose-label">PURPOSE & REASON</span>
+              <strong class="purpose-category" id="passPurposeType">Official</strong>
+              <p class="purpose-description" id="passPurposeDescription">
+                For agent reserch work. and university supervisor meeting in final project
+              </p>
+            </div>
+          </div>
+
+          <!-- Authorized By Box -->
+          <div class="authorized-box">
+            <div class="auth-icon-circle">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="auth-text-area">
+              <span class="auth-label">AUTHORIZED BY</span>
+              <strong class="auth-name" id="passAuthorizedBy">Giridaran Mohanaramachandran</strong>
+              <span class="auth-time" id="passAuthorizedTime">OCT 27, 12:57 PM</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================= VIEW 3: NEW REQUEST MODAL / FORM ================= -->
+    <div class="modal-overlay hidden" id="requestModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create Short Leave Pass</h3>
+          <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+        </div>
+
+        <form id="leavePassForm">
+          
+          <!-- Section 1: Intern Identity Inputs -->
+          <div class="form-section-divider">
+            <span>INTERN DETAILS</span>
+          </div>
+
+          <!-- Intern Full Name Input -->
+          <div class="form-group">
+            <label for="inputName"><i class="fa-regular fa-user"></i> Intern Full Name</label>
+            <input type="text" id="inputName" placeholder="e.g. Denagamage Heshitha Sandeepa" value="Denagamage Heshitha Sandeepa" required>
+          </div>
+
+          <div class="form-row">
+            <!-- Trainee ID Input -->
+            <div class="form-group">
+              <label for="inputId"><i class="fa-solid fa-hashtag"></i> Trainee ID</label>
+              <input type="text" id="inputId" placeholder="e.g. 3914" value="3914" required>
+            </div>
+            <!-- NIC Input -->
+            <div class="form-group">
+              <label for="inputNic"><i class="fa-regular fa-id-card"></i> NIC</label>
+              <input type="text" id="inputNic" placeholder="e.g. 200018501034" value="200018501034" required>
+            </div>
+          </div>
+
+          <!-- Section 2: Leave & Time Details -->
+          <div class="form-section-divider">
+            <span>LEAVE & TIME DETAILS</span>
+          </div>
+
+          <!-- Date Selection -->
+          <div class="form-group">
+            <label for="inputDate"><i class="fa-regular fa-calendar"></i> Select Date</label>
+            <input type="date" id="inputDate" required>
+          </div>
+
+          <!-- 12-Hour Time Slot Selection -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputTime"><i class="fa-regular fa-clock"></i> Time Slot (12-Hour)</label>
+              <input type="text" id="inputTime" value="02:20" placeholder="e.g. 02:20" required>
+            </div>
+            <div class="form-group">
+              <label for="inputExpiry"><i class="fa-solid fa-hourglass-end"></i> Expires At</label>
+              <input type="text" id="inputExpiry" value="4:30 PM" placeholder="e.g. 4:30 PM" required>
+            </div>
+          </div>
+
+          <!-- Purpose Selection -->
+          <div class="form-group">
+            <label for="inputPurpose"><i class="fa-solid fa-tag"></i> Purpose</label>
+            <select id="inputPurpose">
+              <option value="Official" selected>Official</option>
+              <option value="Personal">Personal</option>
+              <option value="Medical">Medical</option>
+            </select>
+          </div>
+
+          <!-- Reason Textarea -->
+          <div class="form-group">
+            <label for="inputReason"><i class="fa-regular fa-comment-dots"></i> Reason</label>
+            <textarea id="inputReason" rows="2" required>For agent reserch work. and university supervisor meeting in final project</textarea>
+          </div>
+
+          <!-- Authorized By Input -->
+          <div class="form-group">
+            <label for="inputAuthorizer"><i class="fa-solid fa-user-check"></i> Authorized By</label>
+            <input type="text" id="inputAuthorizer" value="Giridaran Mohanaramachandran" required>
+          </div>
+
+          <!-- Authorized Date & Time Pickers -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputAuthDate"><i class="fa-regular fa-calendar"></i> Authorized Date</label>
+              <input type="date" id="inputAuthDate" required>
+            </div>
+            <div class="form-group">
+              <label for="inputAuthTimePicker"><i class="fa-regular fa-clock"></i> Authorized Time</label>
+              <input type="time" id="inputAuthTimePicker" value="12:57" required>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit-pass">
+            <i class="fa-solid fa-check-circle"></i> Submit & Generate Valid Pass
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
